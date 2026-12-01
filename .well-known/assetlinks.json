@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.licitadesk.twa",
+    "sha256_cert_fingerprints": ["0A:98:5C:16:F9:B8:EF:62:3E:4B:72:C4:1C:A5:11:4C:52:18:00:35:25:CF:F8:FC:D2:7C:CC:1E:9C:3E:13:B1"]
+  }
+}]
