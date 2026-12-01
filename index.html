@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archivo de Postores</title>
+<meta name="description" content="Gestión documental de empresas postoras, profesionales y licitaciones.">
+<meta name="theme-color" content="#0F172A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Postores">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0B1120; overflow: hidden; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0B1120; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: #0B1120; color: #E5E7EB; z-index: 5; transition: opacity .35s ease; padding: 24px; text-align: center; }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #splash img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 10px 30px rgba(37, 99, 235, .35); }
+  #splash h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+  #splash p { margin: 0; color: #94A3B8; font-size: 14px; }
+  .bar { width: 160px; height: 4px; border-radius: 999px; background: #1F2937; overflow: hidden; }
+  .bar i { display: block; width: 40%; height: 100%; border-radius: 999px; background: #2563EB; animation: mv 1.1s ease-in-out infinite; }
+  @keyframes mv { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+  #help { display: none; max-width: 360px; font-size: 13px; color: #94A3B8; line-height: 1.5; }
+  #help.on { display: block; }
+  a.btn { display: inline-block; margin-top: 10px; padding: 9px 16px; border-radius: 8px; background: #2563EB; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+  #open { position: fixed; right: 14px; bottom: 14px; z-index: 4; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    background: rgba(15, 23, 42, .78); border: 1px solid #334155; color: #CBD5E1; text-decoration: none; opacity: .55; transition: opacity .15s; }
+  #open:hover, #open:focus-visible { opacity: 1; }
+  #open svg { width: 18px; height: 18px; }
+  #offline { display: none; }
+  @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } }
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-live="polite">
+  <img src="icon-192.png" alt="">
+  <h1>Archivo de Postores</h1>
+  <p id="msg">Cargando…</p>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <div id="help">
+    Si la pantalla se queda en blanco, inicia sesión con tu cuenta de Google y vuelve a abrir la app, o ábrela directamente:
+    <br><a class="btn" id="direct" href="#" target="_top">Abrir directamente</a>
+  </div>
+</div>
+
+<iframe id="app" title="Archivo de Postores" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+
+<a id="open" href="#" target="_blank" rel="noopener" title="Abrir en una pestaña completa" aria-label="Abrir en una pestaña completa">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+</a>
+
+<script>
+  // Dirección de la app publicada en Google Apps Script (no cambia al publicar nuevas versiones).
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbw8NLBiPOpniMS0wLODY34GOxEc-zmjmMNfI-Tpssa8fWxE-k_-vsl75RZDqykfYDjv/exec';
+
+  var frame = document.getElementById('app');
+  var splash = document.getElementById('splash');
+  document.getElementById('open').href = APP_URL;
+  document.getElementById('direct').href = APP_URL;
+
+  if (!navigator.onLine) {
+    document.getElementById('msg').textContent = 'Sin conexión a internet. Conéctate y vuelve a abrir la app.';
+  }
+
+  frame.addEventListener('load', function () {
+    setTimeout(function () { splash.classList.add('hide'); }, 250);
+  });
+  frame.src = APP_URL;
+
+  // Si tarda demasiado, mostrar la ayuda para abrirla directamente.
+  setTimeout(function () { document.getElementById('help').classList.add('on'); }, 9000);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
