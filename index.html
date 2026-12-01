@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Archivo de Postores</title>
+<title>Grupo Zaragoza · LicitaDesk</title>
 <meta name="description" content="Gestión documental de empresas postoras, profesionales y licitaciones.">
 <meta name="theme-color" content="#0F172A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Postores">
+<meta name="apple-mobile-web-app-title" content="LicitaDesk">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -22,8 +22,11 @@
   #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
     background: #0B1120; color: #E5E7EB; z-index: 5; transition: opacity .35s ease; padding: 24px; text-align: center; }
   #splash.hide { opacity: 0; pointer-events: none; }
-  #splash img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 10px 30px rgba(37, 99, 235, .35); }
-  #splash h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+  .marca { display: flex; align-items: center; gap: 14px; text-align: left; }
+  .gzm { width: 56px; height: 56px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 62%, #3B82F6 100%);
+    color: #fff; font-weight: 800; font-size: 22px; letter-spacing: .03em; box-shadow: 0 10px 30px rgba(37, 99, 235, .35), inset 0 1px 0 rgba(255, 255, 255, .18); }
+  .marca h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.01em; color: #F8FAFC; line-height: 1.15; }
+  .marca small { display: block; margin-top: 4px; color: #93C5FD; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
   #splash p { margin: 0; color: #94A3B8; font-size: 14px; }
   .bar { width: 160px; height: 4px; border-radius: 999px; background: #1F2937; overflow: hidden; }
   .bar i { display: block; width: 40%; height: 100%; border-radius: 999px; background: #2563EB; animation: mv 1.1s ease-in-out infinite; }
@@ -41,8 +44,7 @@
 </head>
 <body>
 <div id="splash" role="status" aria-live="polite">
-  <img src="icon-192.png" alt="">
-  <h1>Archivo de Postores</h1>
+  <div class="marca"><div class="gzm" aria-hidden="true">GZ</div><div><h1>Grupo Zaragoza</h1><small>LicitaDesk</small></div></div>
   <p id="msg">Cargando…</p>
   <div class="bar" aria-hidden="true"><i></i></div>
   <div id="help">
@@ -51,7 +53,7 @@
   </div>
 </div>
 
-<iframe id="app" title="Archivo de Postores" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+<iframe id="app" title="Grupo Zaragoza · LicitaDesk" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
 
 <a id="open" href="#" target="_blank" rel="noopener" title="Abrir en una pestaña completa" aria-label="Abrir en una pestaña completa">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
